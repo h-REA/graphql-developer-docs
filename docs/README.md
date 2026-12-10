@@ -1,5 +1,7 @@
 # hREA Developer Docs
 
+<!-- release-ready: 0.5.0-beta.2 -->
+
 Documentation for building applications on the hREA GraphQL API.
 
 hREA implements the [ValueFlows](https://valueflo.ws) vocabulary on [Holochain](https://holochain.org). You talk to it in GraphQL, through the `@valueflows/vf-graphql-holochain` adapter, and the adapter turns your operations into calls against the hREA cell running in your hApp.
