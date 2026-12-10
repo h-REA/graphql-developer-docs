@@ -39,9 +39,9 @@ move           raise          lower
 
 ## What this means when you upgrade from `happ-0.4.0-beta`
 
-These rules are **not** new in `happ-0.5.0-beta.1`. They shipped in `happ-0.4.0-beta` and the two releases enforce them identically: the entity validators are byte for byte the same, and the only change to the integrity zome between the two tags is the Holochain 0.6 to 0.7 signature port, `EntryCreationAction` becoming `TypedAction<EntryCreationData>` and its siblings.
+These rules are **not** new in the 0.5.0 line. They shipped in `happ-0.4.0-beta` and `happ-0.5.0-beta.1` enforces them identically: the entity validators are byte for byte the same, and the only change to the integrity zome between the two tags is the Holochain 0.6 to 0.7 signature port, `EntryCreationAction` becoming `TypedAction<EntryCreationData>` and its siblings. `happ-0.5.0-beta.2` changes no zome source; it rebuilds the same code on `hdk 0.7.2` / `hdi 0.8.2`.
 
-So a write that a `happ-0.4.0-beta` conductor accepted will still be accepted. What actually breaks on the way to `happ-0.5.0-beta.1` is the platform, not the rules: the conductor, `@holochain/client`, the adapter signature, and your own integrity zomes if you compose hREA alongside them. [Consuming a release](consuming-a-release.md) covers that side.
+So a write that a `happ-0.4.0-beta` conductor accepted will still be accepted. What actually breaks on the way to `happ-0.5.0-beta.2` is the platform, not the rules: the conductor, `@holochain/client`, the adapter signature, and your own integrity zomes if you compose hREA alongside them. [Consuming a release](consuming-a-release.md) covers that side.
 
 ## Testing against them
 

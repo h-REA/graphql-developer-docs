@@ -1,6 +1,6 @@
 # Product Batch
 
-!!! warning "Type only in `happ-0.5.0-beta.1`"
+!!! warning "Type only in `happ-0.5.0-beta.2`"
 
     `ProductBatch` exists as a type in the built schema, but there are no `productBatch` queries and no create, update or delete mutations for it. Nothing in this release produces or reads a batch record.
 

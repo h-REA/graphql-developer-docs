@@ -1,6 +1,6 @@
 # GraphQL API Reference
 
-Every type, query and mutation in the schema that `@valueflows/vf-graphql-holochain` builds for `happ-0.5.0-beta.1`.
+Every type, query and mutation in the schema that `@valueflows/vf-graphql-holochain` builds for `happ-0.5.0-beta.2`.
 
 The schema is assembled from the sixteen ValueFlows modules hREA enables, plus hREA's own ValueFlows 1.0 extensions. See [Enabled modules](../../configuring-enabled-modules.md) for the list and for why it is not configurable.
 

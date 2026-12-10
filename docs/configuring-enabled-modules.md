@@ -1,6 +1,6 @@
 # Enabled modules
 
-ValueFlows is specified as a set of modules, and a GraphQL schema is assembled from the subset an implementation supports. In `happ-0.5.0-beta.1` that subset is **fixed at build time** and is not configurable by the consuming application.
+ValueFlows is specified as a set of modules, and a GraphQL schema is assembled from the subset an implementation supports. In `happ-0.5.0-beta.2` that subset is **fixed at build time** and is not configurable by the consuming application.
 
 The adapter enables these sixteen:
 

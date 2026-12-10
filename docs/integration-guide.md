@@ -1,6 +1,6 @@
 # Integration Guide
 
-Now that you have a scaffolded Holochain 0.7 app, you can compose hREA into it.
+Now that you have a scaffolded Holochain 0.7.2 app, you can compose hREA into it.
 
 ## Step 1: check your DNA structure
 
@@ -20,7 +20,7 @@ ls dnas/my_dna/workdir/      # my_dna.dna
 
 ## Step 2: choose your artifact
 
-`happ-0.5.0-beta.1` publishes two files, and they are not interchangeable:
+`happ-0.5.0-beta.2` publishes two files, and they are not interchangeable:
 
 | File | Use it when |
 |------|-------------|
@@ -55,7 +55,7 @@ Fetch the prebuilt DNA into `workdir/`. Automating it in `package.json` keeps th
 {
   "scripts": {
     "postinstall": "npm run download-hrea",
-    "download-hrea": "[ ! -f \"workdir/hrea.dna\" ] && curl -L --output workdir/hrea.dna https://github.com/h-REA/hREA/releases/download/happ-0.5.0-beta.1/hrea.dna; exit 0"
+    "download-hrea": "[ ! -f \"workdir/hrea.dna\" ] && curl -L --output workdir/hrea.dna https://github.com/h-REA/hREA/releases/download/happ-0.5.0-beta.2/hrea.dna; exit 0"
   }
 }
 ```
@@ -68,7 +68,7 @@ npm install
 
 !!! tip "Pin the tag, not `latest`"
 
-    The URL above names `happ-0.5.0-beta.1` explicitly. Pointing at a moving target means a conductor upgrade can arrive without you choosing it, and the 0.6 to 0.7 transition is exactly the kind that breaks a build.
+    The URL above names `happ-0.5.0-beta.2` explicitly. Pointing at a moving target means a conductor upgrade can arrive without you choosing it, and the 0.6 to 0.7 transition is exactly the kind that breaks a build. So is 0.7.0 to 0.7.1: the `happ-0.5.0-beta.1` DNA cannot start on a 0.7.1 or later conductor.
 
 ## Step 5: add the UI dependencies
 
@@ -78,28 +78,20 @@ In your UI package (for example `ui/package.json`):
 {
   "dependencies": {
     "@apollo/client": "^3.7.0",
-    "@holochain/client": "^0.21.0",
+    "@holochain/client": "^0.21.2",
     "@valueflows/vf-graphql-holochain": "^0.700.0-rc.0",
     "graphql": "^16.6.0"
   }
 }
 ```
 
-- `@holochain/client` connects to the conductor. **0.21 is required** for a Holochain 0.7 conductor.
+- `@holochain/client` connects to the conductor. **0.21.2 or later is required** for a Holochain 0.7.2 conductor: 0.21.0 sends the old capability grant shape, and `authorizeSigningCredentials` fails with `Failed to deserialize request`.
 - `@valueflows/vf-graphql-holochain` builds the GraphQL schema bound to the running hREA cell. Its version line tracks the Holochain line: `0.700.x` pairs with 0.7, `0.600.x` with 0.6.
 - `@apollo/client` is one GraphQL client among several. The adapter produces a schema; the client is your choice.
 
-!!! warning "If npm still shows `0.600.0-rc.0` as latest"
+!!! note "Adapter version"
 
-    The 0.7 adapter may not be published yet. Check with `npm view @valueflows/vf-graphql-holochain versions`. If no `0.700.x` appears, build it from source in the meantime:
-
-    ```bash
-    git clone https://github.com/h-REA/hREA.git
-    cd hREA && nix develop
-    yarn install && yarn run build:graphql:adapter
-    # then depend on the built package by path, e.g.
-    # "@valueflows/vf-graphql-holochain": "file:../hREA/modules/vf-graphql-holochain/build"
-    ```
+    `0.700.0-rc.0` is on npm as `latest` (`npm view @valueflows/vf-graphql-holochain dist-tags`). A later `0.700.x` built against `@holochain/client ^0.21.2` is planned for `happ-0.5.0-beta.2`; `^0.700.0-rc.0` accepts it when it is published, so the line above does not need to change.
 
 Install them:
 

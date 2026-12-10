@@ -6,7 +6,7 @@ hREA implements the [ValueFlows](https://valueflo.ws) vocabulary on [Holochain](
 
 !!! info "Current release"
 
-    These pages describe **`happ-0.5.0-beta.1`**: Holochain 0.7, `@holochain/client` ^0.21.0, and the ValueFlows 1.0 surface. Earlier releases target earlier Holochain lines; see [Consuming a release](consuming-a-release.md).
+    These pages describe **`happ-0.5.0-beta.2`**: Holochain 0.7.2 (`hdk 0.7.2`, `hdi 0.8.2`), `@holochain/client` ^0.21.2, and the ValueFlows 1.0 surface. Earlier releases target earlier Holochain lines, and `happ-0.5.0-beta.1` cannot start on a Holochain 0.7.1 or later conductor; see [Consuming a release](consuming-a-release.md).
 
 ## Start here
 

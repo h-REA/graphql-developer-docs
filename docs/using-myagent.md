@@ -1,6 +1,6 @@
 # Identifying the current agent
 
-!!! warning "`myAgent` is declared but not implemented in `happ-0.5.0-beta.1`"
+!!! warning "`myAgent` is declared but not implemented in `happ-0.5.0-beta.2`"
 
     The base ValueFlows schema declares a `myAgent` query, and `createHolochainSchema` therefore includes it: an operation using it will parse and validate. It has **no resolver** in this release, and neither does `associateMyAgent`, which is not in the schema at all.
 

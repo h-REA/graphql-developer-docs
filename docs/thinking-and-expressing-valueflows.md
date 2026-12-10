@@ -139,7 +139,7 @@ List the agents on the DHT to find an ID to use:
 
 An agent ID is a long string of two hashes joined by a colon, something like `uhCAkMrhQvJznARbU6HGnDrdMk-eMbEDE7B8GnBDA66wCv0R4UX6f:uhC0k646zXkQKNvC0vhEkQxW-iGgoILG4-QtrdUyDNdzoCbRkOMXO`.
 
-> **Note:** an earlier version of this page used `myAgent` to ask "who am I?". That query is declared in the ValueFlows schema but has no resolver in `happ-0.5.0-beta.1`, and `associateMyAgent` does not exist at all. See [Identifying the current agent](using-myagent.md). Until association lands, create an agent with `createPerson` and keep the returned `id` yourself.
+> **Note:** an earlier version of this page used `myAgent` to ask "who am I?". That query is declared in the ValueFlows schema but has no resolver in `happ-0.5.0-beta.2`, and `associateMyAgent` does not exist at all. See [Identifying the current agent](using-myagent.md). Until association lands, create an agent with `createPerson` and keep the returned `id` yourself.
 
 The system represents an ID as one whole string value containing two parts, with that colon separator in the middle. This is important. Throughout all that comes next, we need to reference agent IDs, like this one.
 
